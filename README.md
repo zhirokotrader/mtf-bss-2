@@ -9,6 +9,30 @@
 <title>MTF-BSS 2.2</title>
 
 <style>
+
+.brand-header{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:10px 0 20px;
+}
+
+.brand-logo{
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+.brand-header h1{
+  margin:0 0 5px;
+}
+
+.brand-header p{
+  margin:4px 0;
+}
+
+
 *{box-sizing:border-box}
 
 body{
@@ -83,8 +107,18 @@ button:disabled{opacity:.5}
 <body>
 <main>
 
-<h1>MTF-BSS 2.2</h1>
-<p class="muted">Multi-Timeframe Gold Bias System</p>
+<div class="brand-header">
+  <img
+    src="Golden Bull Bear Trading Emblem.png"
+    alt="MTF-BSS Golden Bull Bear Trading Emblem"
+    class="brand-logo"
+  >
+  <div>
+    <h1>MTF-BSS</h1>
+    <p class="muted">Multi-Timeframe Gold Bias System</p>
+    <p class="muted">EST. 2027</p>
+  </div>
+</div>
 
 <div class="panel">
 <p class="muted">OVERALL MARKET BIAS</p>
