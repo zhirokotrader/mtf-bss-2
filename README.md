@@ -6,140 +6,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MTF-BSS 2.1</title>
+<title>MTF-BSS 2.2</title>
 
 <style>
 *{box-sizing:border-box}
 
 body{
-  margin:0;
-  padding:12px;
-  background:#101827;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  overflow-x:hidden;
+  margin:0;padding:12px;background:#101827;color:#fff;
+  font-family:Arial,sans-serif;overflow-x:hidden
 }
-
-main{
-  width:100%;
-  max-width:850px;
-  margin:auto;
-}
-
+main{width:100%;max-width:850px;margin:auto}
 h1{font-size:26px;margin-bottom:5px}
 h2{font-size:20px}
 h3{font-size:18px;margin-top:0}
-
 .muted{color:#aab7c8}
 .panel{
-  background:#1d293b;
-  border:1px solid #344256;
-  border-radius:14px;
-  padding:16px;
-  margin:12px 0;
+  background:#1d293b;border:1px solid #344256;
+  border-radius:14px;padding:16px;margin:12px 0
 }
-
 .score{
   font-size:clamp(30px,8vw,42px);
-  font-weight:bold;
-  overflow-wrap:anywhere;
+  font-weight:bold;overflow-wrap:anywhere
 }
-
 button{
-  width:100%;
-  padding:16px;
-  margin:7px 0;
-  border:0;
-  border-radius:10px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+  width:100%;padding:16px;margin:7px 0;border:0;
+  border-radius:10px;font-size:16px;font-weight:bold;
+  cursor:pointer
 }
-
 .market{background:#2563eb;color:white}
 .bias{background:#16a34a;color:white}
 button:disabled{opacity:.5}
-
 .buy{color:#22c55e}
 .sell{color:#ef4444}
 .neutral{color:#facc15}
-
 .results-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:12px;
+  display:grid;grid-template-columns:1fr;gap:12px
 }
-
 .tf-card{
-  background:#111c2c;
-  border:1px solid #344256;
-  border-radius:12px;
-  padding:15px;
-  min-width:0;
+  background:#111c2c;border:1px solid #344256;
+  border-radius:12px;padding:15px;min-width:0
 }
-
 .tf-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  border-bottom:1px solid #344256;
-  padding-bottom:10px;
-  margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;border-bottom:1px solid #344256;
+  padding-bottom:10px;margin-bottom:10px
 }
-
-.tf-name{
-  font-size:21px;
-  font-weight:bold;
-}
-
-.tf-bias{
-  font-size:19px;
-  font-weight:bold;
-}
-
+.tf-name{font-size:21px;font-weight:bold}
+.tf-bias{font-size:19px;font-weight:bold}
 .detail-row{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:7px 0;
-  border-bottom:1px solid #263449;
-  font-size:14px;
+  display:flex;justify-content:space-between;gap:10px;
+  padding:7px 0;border-bottom:1px solid #263449;
+  font-size:14px
 }
-
 .detail-row span:first-child{color:#aab7c8}
 .detail-row span:last-child{
-  text-align:right;
-  font-weight:bold;
-  overflow-wrap:anywhere;
+  text-align:right;font-weight:bold;overflow-wrap:anywhere
 }
-
 .tf-time{
-  margin-top:12px;
-  font-size:12px;
-  color:#aab7c8;
-  line-height:1.5;
+  margin-top:12px;font-size:12px;color:#aab7c8;line-height:1.5
 }
-
 .score-pill{
-  background:#263449;
-  border-radius:8px;
-  padding:7px 10px;
-  font-weight:bold;
-  white-space:nowrap;
+  background:#263449;border-radius:8px;
+  padding:7px 10px;font-weight:bold;white-space:nowrap
 }
-
-.status{
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
+.status{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 @media(min-width:600px){
   body{padding:20px}
   .results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
 @media(min-width:850px){
   .results-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -149,7 +83,7 @@ button:disabled{opacity:.5}
 <body>
 <main>
 
-<h1>MTF-BSS 2.1</h1>
+<h1>MTF-BSS 2.2</h1>
 <p class="muted">Multi-Timeframe Gold Bias System</p>
 
 <div class="panel">
@@ -157,6 +91,7 @@ button:disabled{opacity:.5}
 <div class="score neutral" id="overall">WAITING</div>
 <p class="muted">TOTAL SCORE</p>
 <div class="score" id="total">0 / 16</div>
+<p class="muted" id="agreement">Timeframe agreement: Waiting</p>
 </div>
 
 <div class="panel">
@@ -182,10 +117,7 @@ Waiting for market data.
 
 <div class="panel">
 <h2>Multi-Timeframe Results</h2>
-<p class="muted">
-Individual timeframe analysis
-</p>
-
+<p class="muted">Individual timeframe analysis</p>
 <div id="results" class="results-grid">
 <div class="tf-card">Daily: WAITING</div>
 <div class="tf-card">4H: WAITING</div>
@@ -204,14 +136,19 @@ Individual timeframe analysis
 <p class="muted">
 Note: GC=F is a Gold Futures proxy, not the XM XAUUSD feed.
 </p>
+<p class="muted">
+Agreement is indicator alignment, not a probability of winning.
+</p>
 </div>
 
 </main>
 
 <script>
-const API = "https://mtf-bss-api2.mejosf25.workers.dev";
+"use strict";
 
-const settings = {
+const API="https://mtf-bss-api2.mejosf25.workers.dev";
+
+const settings={
   Daily:["1d","6mo"],
   "1H":["1h","3mo"],
   "15M":["15m","7d"],
@@ -219,7 +156,7 @@ const settings = {
   "1M":["1m","7d"]
 };
 
-const weights = {
+const weights={
   Daily:5,
   "4H":4,
   "1H":3,
@@ -228,8 +165,8 @@ const weights = {
   "1M":1
 };
 
-let marketData = null;
-let analysisResults = null;
+let marketData=null;
+let analysisResults=null;
 
 function showStatus(id,message){
   document.getElementById(id).textContent=message;
@@ -248,7 +185,8 @@ async function downloadCandles(interval,range){
 
   const json=await response.json();
 
-  if(!json.success || !json.candles?.length){
+  if(!json.success || !Array.isArray(json.candles) ||
+     json.candles.length===0){
     throw new Error(json.error||"No candles returned");
   }
 
@@ -260,17 +198,20 @@ async function refreshMarket(){
   btn.disabled=true;
 
   showStatus("marketStatus","Downloading market candles...");
+  showStatus("biasStatus","Waiting for market data...");
 
   try{
-    const downloaded={};
     const names=Object.keys(settings);
 
     const responses=await Promise.all(
       names.map(async name=>{
         const [interval,range]=settings[name];
-        return [name,await downloadCandles(interval,range)];
+        const candles=await downloadCandles(interval,range);
+        return [name,candles];
       })
     );
+
+    const downloaded={};
 
     responses.forEach(([name,candles])=>{
       downloaded[name]=candles;
@@ -279,7 +220,7 @@ async function refreshMarket(){
     downloaded["4H"]=makeFourHourCandles(downloaded["1H"]);
 
     for(const tf of Object.keys(weights)){
-      if(!downloaded[tf]||downloaded[tf].length<60){
+      if(!downloaded[tf] || downloaded[tf].length<60){
         throw new Error("Insufficient candles for "+tf);
       }
     }
@@ -288,8 +229,10 @@ async function refreshMarket(){
     analysisResults=null;
 
     const oneMinute=downloaded["1M"];
+    const latest=oneMinute[oneMinute.length-1];
+
     document.getElementById("price").textContent=
-      Number(oneMinute[oneMinute.length-1].close).toFixed(2);
+      Number(latest.close).toFixed(2);
 
     showStatus(
       "marketStatus",
@@ -307,6 +250,8 @@ async function refreshMarket(){
     document.getElementById("overall").textContent="WAITING";
     document.getElementById("overall").className="score neutral";
     document.getElementById("total").textContent="0 / 16";
+    document.getElementById("agreement").textContent=
+      "Timeframe agreement: Waiting";
 
     resetRows();
 
@@ -321,22 +266,22 @@ function makeFourHourCandles(hourly){
   const groups={};
 
   hourly.forEach(c=>{
-    const bucket=Math.floor(c.time/14400)*14400;
+    const bucket=Math.floor(Number(c.time)/14400)*14400;
 
     if(!groups[bucket]){
       groups[bucket]={
         time:bucket,
-        open:c.open,
-        high:c.high,
-        low:c.low,
-        close:c.close,
-        volume:c.volume||0
+        open:Number(c.open),
+        high:Number(c.high),
+        low:Number(c.low),
+        close:Number(c.close),
+        volume:Number(c.volume)||0
       };
     }else{
-      groups[bucket].high=Math.max(groups[bucket].high,c.high);
-      groups[bucket].low=Math.min(groups[bucket].low,c.low);
-      groups[bucket].close=c.close;
-      groups[bucket].volume+=(c.volume||0);
+      groups[bucket].high=Math.max(groups[bucket].high,Number(c.high));
+      groups[bucket].low=Math.min(groups[bucket].low,Number(c.low));
+      groups[bucket].close=Number(c.close);
+      groups[bucket].volume+=(Number(c.volume)||0);
     }
   });
 
@@ -344,6 +289,8 @@ function makeFourHourCandles(hourly){
 }
 
 function ema(values,period){
+  if(values.length===0) throw new Error("No price values");
+
   const k=2/(period+1);
   let result=values[0];
   const output=[result];
@@ -357,11 +304,16 @@ function ema(values,period){
 }
 
 function calculateRSI(values,period=14){
-  let gains=0,losses=0;
+  if(values.length<=period){
+    throw new Error("Not enough candles for RSI");
+  }
+
+  let gains=0;
+  let losses=0;
 
   for(let i=1;i<=period;i++){
     const change=values[i]-values[i-1];
-    if(change>0)gains+=change;
+    if(change>0) gains+=change;
     else losses-=change;
   }
 
@@ -384,12 +336,9 @@ function calculateRSI(values,period=14){
   return value;
 }
 
-
-
 function findMarketStructure(highs,lows){
   const left=3;
   const right=3;
-
   const swingHighs=[];
   const swingLows=[];
 
@@ -412,21 +361,16 @@ function findMarketStructure(highs,lows){
   }
 
   if(swingHighs.length<2 || swingLows.length<2){
-    return {
-      label:"INSUFFICIENT SWINGS",
-      bias:"NEUTRAL"
-    };
+    return {label:"INSUFFICIENT SWINGS",bias:"NEUTRAL"};
   }
 
   const previousHigh=swingHighs[swingHighs.length-2];
   const latestHigh=swingHighs[swingHighs.length-1];
-
   const previousLow=swingLows[swingLows.length-2];
   const latestLow=swingLows[swingLows.length-1];
 
   const highHigher=latestHigh>previousHigh;
   const lowHigher=latestLow>previousLow;
-
   const highLower=latestHigh<previousHigh;
   const lowLower=latestLow<previousLow;
 
@@ -441,7 +385,6 @@ function findMarketStructure(highs,lows){
   return {label:"MIXED / RANGE",bias:"NEUTRAL"};
 }
 
-
 function analyze(candles){
   const closed=candles.slice(0,-1);
 
@@ -453,17 +396,18 @@ function analyze(candles){
   const highs=closed.map(c=>Number(c.high));
   const lows=closed.map(c=>Number(c.low));
 
+  if([...closes,...highs,...lows].some(v=>!Number.isFinite(v))){
+    throw new Error("Invalid candle values");
+  }
+
   const e20=ema(closes,20);
   const e50=ema(closes,50);
-
   const rsi=calculateRSI(closes);
   const last=closed.length-1;
 
-  // EMA TREND
   const emaBias=e20[last]>e50[last]?"BUY":
     e20[last]<e50[last]?"SELL":"NEUTRAL";
 
-  // RSI MOMENTUM
   const rsiBias=rsi>55?"BUY":
     rsi<45?"SELL":"NEUTRAL";
 
@@ -476,12 +420,9 @@ function analyze(candles){
   else if(rsi<=40) rsiStrength="BEARISH";
   else if(rsi<=45) rsiStrength="MILD BEARISH";
 
-  // MARKET STRUCTURE
   const structure=findMarketStructure(highs,lows);
 
-  // COMBINED BIAS
   const votes=[emaBias,rsiBias,structure.bias];
-
   const buyVotes=votes.filter(v=>v==="BUY").length;
   const sellVotes=votes.filter(v=>v==="SELL").length;
 
@@ -490,86 +431,30 @@ function analyze(candles){
 
   return {
     bias,
-
     ema:emaBias,
     ema20:e20[last].toFixed(2),
     ema50:e50[last].toFixed(2),
-
     rsiBias,
     rsi:rsi.toFixed(2),
     rsiStrength,
-
     structure:structure.bias,
     structureLabel:structure.label,
-
     buyVotes,
     sellVotes,
-
-    price:closes[last].toFixed(2),
-
-    candleTime:new Date(
-      closed[last].time*1000
-    ).toLocaleString()
-  };
-}
-
-
-  const closes=closed.map(c=>Number(c.close));
-  const highs=closed.map(c=>Number(c.high));
-  const lows=closed.map(c=>Number(c.low));
-
-  const e20=ema(closes,20);
-  const e50=ema(closes,50);
-  const rsi=calculateRSI(closes);
-
-  const last=closed.length-1;
-
-  const emaBias=e20[last]>e50[last]?"BUY":
-    e20[last]<e50[last]?"SELL":"NEUTRAL";
-
-  const rsiBias=rsi>55?"BUY":
-    rsi<45?"SELL":"NEUTRAL";
-
-  const previousHigh=Math.max(...highs.slice(-22,-12));
-  const previousLow=Math.min(...lows.slice(-22,-12));
-
-  const recentHigh=Math.max(...highs.slice(-12));
-  const recentLow=Math.min(...lows.slice(-12));
-
-  const structureBias=
-    recentHigh>previousHigh && recentLow>previousLow?"BUY":
-    recentHigh<previousHigh && recentLow<previousLow?"SELL":
-    "NEUTRAL";
-
-  const votes=[emaBias,rsiBias,structureBias];
-
-  const bias=
-    votes.filter(v=>v==="BUY").length>=2?"BUY":
-    votes.filter(v=>v==="SELL").length>=2?"SELL":
-    "NEUTRAL";
-
-  return {
-    bias,
-    ema:emaBias,
-    ema20:e20[last].toFixed(2),
-    ema50:e50[last].toFixed(2),
-    rsiBias,
-    rsi:rsi.toFixed(2),
-    structure:structureBias,
     price:closes[last].toFixed(2),
     candleTime:new Date(
-      closed[last].time*1000
+      Number(closed[last].time)*1000
     ).toLocaleString()
   };
 }
 
 function overallName(score){
-  if(score>=12)return "STRONG BUY";
-  if(score>=7)return "BUY";
-  if(score>=3)return "WEAK BUY";
-  if(score<=-12)return "STRONG SELL";
-  if(score<=-7)return "SELL";
-  if(score<=-3)return "WEAK SELL";
+  if(score>=12) return "STRONG BUY";
+  if(score>=7) return "BUY";
+  if(score>=3) return "WEAK BUY";
+  if(score<=-12) return "STRONG SELL";
+  if(score<=-7) return "SELL";
+  if(score<=-3) return "WEAK SELL";
   return "NEUTRAL";
 }
 
@@ -603,15 +488,30 @@ function refreshBias(){
       results[tf]=analyze(marketData[tf]);
 
       const bias=results[tf].bias;
-
       total+=bias==="BUY"?weights[tf]:
         bias==="SELL"?-weights[tf]:0;
     }
 
     analysisResults=results;
 
+    const names=Object.keys(weights);
+    const buyCount=names.filter(tf=>results[tf].bias==="BUY").length;
+    const sellCount=names.filter(tf=>results[tf].bias==="SELL").length;
+
+    let agreementText="Mixed timeframe agreement";
+
+    if(buyCount>sellCount){
+      agreementText="BUY agreement: "+buyCount+"/6 timeframes";
+    }else if(sellCount>buyCount){
+      agreementText="SELL agreement: "+sellCount+"/6 timeframes";
+    }else{
+      agreementText="No clear timeframe agreement";
+    }
+
+    document.getElementById("agreement").textContent=agreementText;
+
     document.getElementById("results").innerHTML=
-      Object.keys(weights).map(tf=>{
+      names.map(tf=>{
         const r=results[tf];
 
         const score=r.bias==="BUY"?weights[tf]:
@@ -634,13 +534,11 @@ function refreshBias(){
             </div>
 
             <div class="detail-row">
-              <span>EMA 20</span>
-              <span>${r.ema20}</span>
+              <span>EMA 20</span><span>${r.ema20}</span>
             </div>
 
             <div class="detail-row">
-              <span>EMA 50</span>
-              <span>${r.ema50}</span>
+              <span>EMA 50</span><span>${r.ema50}</span>
             </div>
 
             <div class="detail-row">
@@ -649,8 +547,7 @@ function refreshBias(){
             </div>
 
             <div class="detail-row">
-              <span>RSI 14</span>
-              <span>${r.rsi}</span>
+              <span>RSI 14</span><span>${r.rsi}</span>
             </div>
 
             <div class="detail-row">
@@ -659,20 +556,30 @@ function refreshBias(){
             </div>
 
             <div class="detail-row">
+              <span>RSI Strength</span><span>${r.rsiStrength}</span>
+            </div>
+
+            <div class="detail-row">
               <span>Structure</span>
               <span class="${r.structure.toLowerCase()}">
-                ${r.structure}
+                ${r.structureLabel}
               </span>
             </div>
 
             <div class="detail-row">
-              <span>Closed Price</span>
-              <span>${r.price}</span>
+              <span>Buy Votes</span><span>${r.buyVotes}/3</span>
+            </div>
+
+            <div class="detail-row">
+              <span>Sell Votes</span><span>${r.sellVotes}/3</span>
+            </div>
+
+            <div class="detail-row">
+              <span>Closed Price</span><span>${r.price}</span>
             </div>
 
             <div class="tf-time">
-              Last completed candle:<br>
-              ${r.candleTime}
+              Last completed candle:<br>${r.candleTime}
             </div>
           </div>
         `;
@@ -684,8 +591,7 @@ function refreshBias(){
     document.getElementById("overall").className=
       "score "+(total>0?"buy":total<0?"sell":"neutral");
 
-    document.getElementById("total").textContent=
-      total+" / 16";
+    document.getElementById("total").textContent=total+" / 16";
 
     showStatus(
       "biasStatus",
@@ -698,7 +604,6 @@ function refreshBias(){
     btn.disabled=false;
   }
 }
-
 </script>
 </body>
 </html>
