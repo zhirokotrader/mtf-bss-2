@@ -384,12 +384,135 @@ function calculateRSI(values,period=14){
   return value;
 }
 
+
+
+function findMarketStructure(highs,lows){
+  const left=3;
+  const right=3;
+
+  const swingHighs=[];
+  const swingLows=[];
+
+  for(let i=left;i<highs.length-right;i++){
+    let isHigh=true;
+    let isLow=true;
+
+    for(let j=1;j<=left;j++){
+      if(highs[i]<=highs[i-j]) isHigh=false;
+      if(lows[i]>=lows[i-j]) isLow=false;
+    }
+
+    for(let j=1;j<=right;j++){
+      if(highs[i]<=highs[i+j]) isHigh=false;
+      if(lows[i]>=lows[i+j]) isLow=false;
+    }
+
+    if(isHigh) swingHighs.push(highs[i]);
+    if(isLow) swingLows.push(lows[i]);
+  }
+
+  if(swingHighs.length<2 || swingLows.length<2){
+    return {
+      label:"INSUFFICIENT SWINGS",
+      bias:"NEUTRAL"
+    };
+  }
+
+  const previousHigh=swingHighs[swingHighs.length-2];
+  const latestHigh=swingHighs[swingHighs.length-1];
+
+  const previousLow=swingLows[swingLows.length-2];
+  const latestLow=swingLows[swingLows.length-1];
+
+  const highHigher=latestHigh>previousHigh;
+  const lowHigher=latestLow>previousLow;
+
+  const highLower=latestHigh<previousHigh;
+  const lowLower=latestLow<previousLow;
+
+  if(highHigher && lowHigher){
+    return {label:"HH + HL",bias:"BUY"};
+  }
+
+  if(highLower && lowLower){
+    return {label:"LH + LL",bias:"SELL"};
+  }
+
+  return {label:"MIXED / RANGE",bias:"NEUTRAL"};
+}
+
+
 function analyze(candles){
   const closed=candles.slice(0,-1);
 
   if(closed.length<50){
     throw new Error("Not enough completed candles");
   }
+
+  const closes=closed.map(c=>Number(c.close));
+  const highs=closed.map(c=>Number(c.high));
+  const lows=closed.map(c=>Number(c.low));
+
+  const e20=ema(closes,20);
+  const e50=ema(closes,50);
+
+  const rsi=calculateRSI(closes);
+  const last=closed.length-1;
+
+  // EMA TREND
+  const emaBias=e20[last]>e50[last]?"BUY":
+    e20[last]<e50[last]?"SELL":"NEUTRAL";
+
+  // RSI MOMENTUM
+  const rsiBias=rsi>55?"BUY":
+    rsi<45?"SELL":"NEUTRAL";
+
+  let rsiStrength="NEUTRAL";
+
+  if(rsi>=70) rsiStrength="STRONG BULLISH";
+  else if(rsi>=60) rsiStrength="BULLISH";
+  else if(rsi>=55) rsiStrength="MILD BULLISH";
+  else if(rsi<=30) rsiStrength="STRONG BEARISH";
+  else if(rsi<=40) rsiStrength="BEARISH";
+  else if(rsi<=45) rsiStrength="MILD BEARISH";
+
+  // MARKET STRUCTURE
+  const structure=findMarketStructure(highs,lows);
+
+  // COMBINED BIAS
+  const votes=[emaBias,rsiBias,structure.bias];
+
+  const buyVotes=votes.filter(v=>v==="BUY").length;
+  const sellVotes=votes.filter(v=>v==="SELL").length;
+
+  const bias=buyVotes>=2?"BUY":
+    sellVotes>=2?"SELL":"NEUTRAL";
+
+  return {
+    bias,
+
+    ema:emaBias,
+    ema20:e20[last].toFixed(2),
+    ema50:e50[last].toFixed(2),
+
+    rsiBias,
+    rsi:rsi.toFixed(2),
+    rsiStrength,
+
+    structure:structure.bias,
+    structureLabel:structure.label,
+
+    buyVotes,
+    sellVotes,
+
+    price:closes[last].toFixed(2),
+
+    candleTime:new Date(
+      closed[last].time*1000
+    ).toLocaleString()
+  };
+}
+
 
   const closes=closed.map(c=>Number(c.close));
   const highs=closed.map(c=>Number(c.high));
